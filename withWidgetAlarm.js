@@ -52,7 +52,14 @@ const withWidgetAlarm = (config) => {
         'android',
         async (config) => {
             const packageRoot = config.android.package.replace(/\./g, '/');
-            const receiverPath = path.join(config.modRequest.platformProjectRoot, 'app/src/main/java', packageRoot, 'WidgetAlarmReceiver.kt');
+            const projectRoot = config.modRequest.platformProjectRoot;
+            const receiverDir = path.join(projectRoot, 'app/src/main/java', packageRoot);
+            const receiverPath = path.join(receiverDir, 'WidgetAlarmReceiver.kt');
+
+            // Ensure directory exists
+            if (!fs.existsSync(receiverDir)) {
+                fs.mkdirSync(receiverDir, { recursive: true });
+            }
 
             const receiverCode = `package ${config.android.package}
 
