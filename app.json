@@ -1,11 +1,12 @@
 {
   "expo": {
-    "name": "native-mono-android",
-    "slug": "native-mono-android",
-    "version": "1.0.0",
+    "name": "모노 체크봇",
+    "slug": "androidapp",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -15,15 +16,81 @@
       "supportsTablet": true
     },
     "android": {
+      "versionCode": 3,
+      "package": "com.daymood.androidapp",
+      "permissions": [
+        "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+      ],
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#ffffff",
+          "sounds": [
+            "./assets/ding.wav"
+          ]
+        }
+      ],
+      "expo-secure-store",
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "Daymood1",
+              "label": "Daymood 위젯 1",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "description": "데이무드 지점 현황 (슬롯 1)",
+              "previewImage": "./assets/icon.png",
+              "updatePeriodMillis": 60000
+            },
+            {
+              "name": "Daymood2",
+              "label": "Daymood 위젯 2",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "description": "데이무드 지점 현황 (슬롯 2)",
+              "previewImage": "./assets/icon.png",
+              "updatePeriodMillis": 60000
+            },
+            {
+              "name": "Daymood3",
+              "label": "Daymood 위젯 3",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "description": "데이무드 지점 현황 (슬롯 3)",
+              "previewImage": "./assets/icon.png",
+              "updatePeriodMillis": 60000
+            }
+          ]
+        }
+      ],
+      "./withWidgetAlarm.js"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a1ba141c-4c9f-452f-a18c-09e40029cd12"
+      }
     }
   }
 }

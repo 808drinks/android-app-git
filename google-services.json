@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "787758240176",
+    "project_id": "mono-test-b54b7",
+    "storage_bucket": "mono-test-b54b7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:787758240176:android:3ca9be62b8f6b82c074675",
+        "android_client_info": {
+          "package_name": "com.daymood.androidapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJ_4K_8H7MzwlwPEbVIgzholyyORz5viY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

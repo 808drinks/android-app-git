@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# service account
+mono-test-b54b7-firebase-adminsdk-fbsvc-25da138d9c.json
