@@ -1,0 +1,35 @@
+# EAS Build ignore file
+# 이 파일은 EAS Build 서버로 업로드할 때 제외할 파일들을 정의합니다.
+
+# Dependencies
+node_modules/
+
+# Local native directories (EAS will run prebuild on the server)
+android/
+ios/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Debug and logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# Misc
+.DS_Store
+.git/
+.gitignore
+.easignore
+*.pem
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Service accounts (should be handled via EAS Secrets in production, but keep if local)
+# mono-test-b54b7-firebase-adminsdk-fbsvc-25da138d9c.json

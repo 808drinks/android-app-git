@@ -38,13 +38,25 @@ const withWidgetAlarm = (config) => {
     });
 
     config = withMainActivity(config, (config) => {
-        if (config.modResults.contents.includes('WidgetAlarmReceiver.scheduleNextAlarm')) {
+        let contents = config.modResults.contents;
+        if (contents.includes('WidgetAlarmReceiver.scheduleNextAlarm')) {
             return config;
         }
-        config.modResults.contents = config.modResults.contents.replace(
+
+        // Try to find the best place to inject the alarm schedule
+        const patterns = [
             'super.onCreate(null)',
-            'super.onCreate(null)\n    WidgetAlarmReceiver.scheduleNextAlarm(this)'
-        );
+            'super.onCreate(savedInstanceState)'
+        ];
+
+        for (const pattern of patterns) {
+            if (contents.includes(pattern)) {
+                contents = contents.replace(pattern, `${pattern}\n    WidgetAlarmReceiver.scheduleNextAlarm(this)`);
+                config.modResults.contents = contents;
+                return config;
+            }
+        }
+        
         return config;
     });
 
